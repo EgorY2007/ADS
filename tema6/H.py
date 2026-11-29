@@ -21,7 +21,6 @@ while q:
             parent[i] = node
             q.append(i)
 
-print(*parent[::-1])
 if dist[e] == INF:
     print(-1)
 else:
