@@ -1,0 +1,819 @@
+{% raw %}<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Сравнение расстояний и сходства</title><style>
+:root{--ink:#17202e;--muted:#576475;--hair:#dbe0e6;--surface:#f6f7f8;--blue:#234ad8;--mono:ui-monospace,"SFMono-Regular",Menlo,monospace;font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;color:var(--ink);font-size:15px;-webkit-font-smoothing:antialiased;font-variant-numeric:tabular-nums}*{box-sizing:border-box}[hidden]{display:none!important}body{margin:0;background:#fff}button,select,input,textarea{font:inherit}button{cursor:pointer}button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid var(--blue);outline-offset:3px}button{transition:background .12s,color .12s}button:disabled{opacity:.42;cursor:default}h1,h2,h3,p{margin:0}a{color:inherit}header{height:78px;border-bottom:1px solid var(--hair);display:flex;align-items:center;gap:52px;padding:0 40px}.brand{display:flex;align-items:center;gap:12px;white-space:nowrap}.brand svg{color:var(--blue)}.brand span{font-size:25px;letter-spacing:-1px;font-weight:600}.brand:after{content:"";height:24px;width:1px;background:var(--hair);margin-left:20px}nav{align-self:stretch;display:flex;gap:32px}nav button{background:transparent;border:0;border-bottom:3px solid transparent;color:var(--muted);padding:3px 0 0;font-weight:500;display:flex;align-items:center;gap:9px}nav button.active{border-bottom-color:var(--blue);color:var(--ink)}nav svg{width:17px;height:17px}.uni{margin-left:auto;color:var(--muted);font-size:13px;white-space:nowrap}.uni em{font-family:var(--mono);font-style:normal;color:var(--ink);margin-left:8px}.layout{display:grid;grid-template-columns:minmax(0,1fr) 344px;max-width:1800px;margin:auto}.field{min-width:0;padding:32px 40px 30px}.head-context{display:flex;align-items:center;gap:12px;font-size:13px;color:var(--muted);margin-bottom:10px}.head-context:before{content:"";display:inline-block;width:25px;height:2px;background:var(--blue)}h1{font-size:clamp(34px,3.8vw,60px);font-weight:500;letter-spacing:-.052em;line-height:1.04}.visual-head{display:flex;align-items:center;justify-content:space-between;margin:26px 0 12px;gap:16px}.visual-head b,.visual-head > strong{font-weight:500;font-size:16px}.visual-head span{font-family:var(--mono);font-size:12px;color:var(--muted)}#geomTitle{display:contents}#geomTitle span{color:var(--blue);font-family:var(--mono)}#plot{min-height:260px;position:relative;background:#f9fafc;border:1px solid #d5dbe2;display:grid;align-content:center;overflow:hidden}.distance-plot{display:block;width:100%;height:auto}.plotfoot{display:flex;justify-content:space-between;align-items:center;margin-top:8px;font-size:12px;line-height:1.45;color:var(--muted)}#rotation{display:flex;align-items:center;gap:8px}#rot{accent-color:var(--blue)}.observations{display:grid;grid-template-columns:.73fr 1.13fr;gap:24px;padding-top:22px;margin-top:17px;border-top:1px solid var(--hair)}.result{display:grid;grid-template-columns:auto 1fr;gap:15px;align-items:center;align-content:start}.result small,.steps h2,.box h2,.neighborblock h2,.legendrow{font-weight:500;font-size:15px}.result strong#score{font-weight:500;font-size:clamp(42px,4.4vw,70px);letter-spacing:-.075em;line-height:1;color:var(--blue)}.result #outLabel{display:block;margin-bottom:6px;color:var(--muted);font-size:12px}.result #metricDetails{display:grid;gap:5px}.result #metricDetails strong{font-family:var(--mono);font-size:16px;font-weight:500}.result #metricDetails span{font-size:12px;color:var(--muted)}.steps{border-left:1px solid var(--hair);padding-left:22px}.stepheading{display:flex;align-items:center;justify-content:space-between;gap:8px}.steps h2{color:var(--muted);font-size:12px}.stepnav{display:flex;align-items:center;gap:9px}.stepnav button{background:#fff;border:1px solid var(--hair);border-radius:3px;width:28px;height:26px;padding:0}.stepnav span{font:11px var(--mono)}#stepTitle{font-size:17px;font-weight:500;margin-top:3px}#stepInfo{color:var(--muted);font-size:12px;line-height:1.42;margin-top:4px}.progress{height:2px;background:#e4e6e9;margin-top:10px}.progress div{background:var(--blue);height:100%}.inspector{min-width:0;background:var(--surface);border-left:1px solid var(--hair);padding:31px 26px;min-height:calc(100vh - 78px)}.inspector .title{display:flex;align-items:center;justify-content:space-between;margin-bottom:23px}.inspector .title h2{font-size:23px;letter-spacing:-.035em;font-weight:500}.inspector .title svg{color:#536174}.box{padding-top:17px;margin-top:18px;border-top:1px solid #d7dce2}.box h2{margin-bottom:12px}.controls{display:grid;gap:10px}.control{display:grid;gap:4px;color:var(--muted);font-size:12px}.control select,textarea,#query{border:1px solid #cdd4dd;background-color:#fff;border-radius:4px;color:var(--ink);padding:7px 10px;width:100%;min-width:0;font-size:14px;min-height:35px}.control select,#query{appearance:none;padding-right:25px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='m2 2 4 4 4-4' fill='none' stroke='%23576578' stroke-width='1.3'/%3E%3C/svg%3E");background-position:calc(100% - 11px) 50%;background-repeat:no-repeat}.control select:disabled{color:#76818b}.pairinputs{display:grid;grid-template-columns:1fr 1fr;gap:12px}.pairinputs .control{font-family:var(--mono);color:var(--blue)}textarea{resize:vertical;font:13px/1.35 var(--mono)}.pairinputs textarea{height:38px;min-height:38px}#inputHint,#csvHint{font-size:12px;line-height:1.45;color:var(--muted);margin-top:7px}.actions{display:flex;gap:10px;margin-top:12px}.actions button{height:36px;border-radius:4px;font-size:13px;padding:0 12px}.primary{background:var(--blue);color:#fff;border:1px solid var(--blue);flex:1;display:flex;align-items:center;justify-content:space-between}.primary:hover{background:#153cbf}.secondary{background:transparent;color:var(--ink);border:1px solid #cdd4dd}.help{font-size:13px;color:var(--muted);line-height:1.5}.formula{font:14px var(--mono);color:var(--ink);margin-top:7px;overflow-wrap:anywhere}.inspector .dictionary{margin-top:20px}.smallcaption{font-size:12px;color:var(--muted);margin-top:7px}.pair-only,.matrix-only{display:block}.matrix-only{display:none}body:has(#matrixPanel:not([hidden])) .matrix-only{display:block}body:has(#matrixPanel:not([hidden])) .pair-only{display:none}.tabletop{padding:10px 24px 18px;background:#f9fafc;border:1px solid #d5dbe2}.heatScroll{overflow:auto;max-height:420px;padding-top:8px}#heat{width:100%;border-spacing:3px;table-layout:fixed}#heat th{font:13px var(--mono);padding:8px;color:var(--muted);font-weight:400}#heat th:first-child{width:100px;text-align:left}#heat tr.selected th{color:var(--blue)}#heat td{padding:0}#heat button{width:100%;height:64px;border:0;font:18px var(--mono);border-radius:1px}.heatlegend{display:flex;align-items:center;justify-content:flex-end;gap:8px;margin-top:12px;color:var(--muted);font:11px var(--mono)}.heatlegend i{width:92px;height:7px;background:linear-gradient(to right,#ecf0f9,#234ad8)}.neighborblock{margin-top:20px;border-top:1px solid var(--hair);padding-top:16px}.neighhead{display:flex;align-items:center;justify-content:space-between}.neighhead label{display:flex;align-items:center;gap:10px;white-space:nowrap;color:var(--muted);font-size:12px}.neighhead #query{width:100px;min-height:32px}#neighbors{margin-top:8px;display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.neighbor{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:11px 0;border-top:1px solid var(--hair)}.neighbor b,.neighbor em{font-size:14px;font-weight:500;font-style:normal}.neighbor em{font:13px var(--mono);color:var(--blue)}#csv{height:110px}.tokenrow{display:flex;align-items:flex-start;gap:20px;margin:12px 24px}.tokenrow strong{color:var(--blue);font:18px var(--mono)}.tokens{display:flex;flex-wrap:wrap;gap:4px}.tokens span{background:#e6eaf2;padding:6px 8px;font-family:var(--mono)}.tokens .lit{background:var(--blue);color:white}.contrib-cap,.contrib-list,.contrib-empty{padding:12px 22px}.contrib-row{display:flex;align-items:center;gap:12px}.contrib-track{height:7px;background:#d9e0ed;display:inline-block;width:50%}.contrib-track i{height:100%;width:var(--w);display:block;background:var(--blue)}.graph-ink{font-family:var(--mono)}#error:not([hidden]){padding:10px 20px;color:#7a2c20;background:#fff3ec}#matrixWarning{color:var(--muted);font-size:12px;line-height:1.4;margin-top:8px}#file{display:none}.heat-table-extended{min-width:600px}.dimhint{font:12px var(--mono);color:var(--muted)}@media(min-width:1650px){.layout{grid-template-columns:minmax(0,1fr) 380px}.field{padding-left:56px;padding-right:56px}}@media(max-width:1000px){header{padding:0 24px;gap:20px}.brand:after{display:none}.field{padding:26px 20px}.layout{grid-template-columns:minmax(0,1fr) 290px}.inspector{padding:26px 18px}.uni{display:none}.result{grid-template-columns:1fr;gap:4px}#heat th:first-child{width:70px}#neighbors{grid-template-columns:1fr;gap:0}.tabletop{padding:8px}.observations{grid-template-columns:.85fr 1.15fr}}@media(max-width:720px){header{height:auto;min-height:86px;padding:8px 16px 0;gap:5px;flex-wrap:wrap}.brand{width:100%}.brand svg{width:26px;height:26px}.brand span{font-size:21px}nav{gap:20px}nav button{padding:8px 0;font-size:13px}.layout{display:flex;flex-direction:column}.field{padding:22px 16px}.inspector{border-left:0;border-top:1px solid var(--hair);padding:22px 16px;min-height:0}.observations{grid-template-columns:1fr;gap:16px}.result{grid-template-columns:auto 1fr;gap:16px}.steps{border-left:0;border-top:1px solid var(--hair);padding:12px 0 0}.visual-head{margin:16px 0 8px}.visual-head b{font-size:14px}.controls{grid-template-columns:repeat(2,minmax(0,1fr))}.head-context{font-size:12px}.plotfoot{font-size:11px}#plot{min-height:195px}#heat th:first-child{width:56px}#heat th{padding:4px;font-size:10px}#heat button{height:42px;font-size:12px}.neighhead{gap:8px;flex-wrap:wrap}.neighhead h2{font-size:15px}.inspector .title{margin-bottom:15px}}
+@media(min-width:1050px){#matrixPanel:not([hidden]){display:grid;grid-template-columns:minmax(0,1fr) 218px;column-gap:28px;align-items:start}#matrixPanel h1,#matrixPanel .visual-head{grid-column:1/-1}#matrixPanel .tabletop{grid-column:1;grid-row:3}#matrixPanel .neighborblock{grid-column:2;grid-row:3;margin:0;padding:16px 0 0;border-top:2px solid var(--ink)}#matrixPanel #matrixWarning{grid-column:1;grid-row:5}#matrixPanel .neighhead{align-items:flex-start;display:grid;gap:14px}#matrixPanel .neighhead h2{font-size:20px;letter-spacing:-.03em}#matrixPanel #neighbors{display:block;margin-top:12px}#matrixPanel .neighbor{padding:16px 0}#heat button{height:74px}#heat th:first-child{width:63px}#heat th{font-size:12px}#matrixPanel .visual-head{align-items:baseline}#matrixPanel #scale{max-width:65%;text-align:right;font-family:inherit;font-size:13px}}#heat th{overflow:hidden;text-overflow:ellipsis;white-space:nowrap} .legendrow{color:var(--muted)}header{height:60px;min-height:60px;padding:0 40px;gap:0}nav{height:100%;align-items:stretch}nav button{padding-top:2px}.inspector{min-height:calc(100vh - 60px)}.field{padding-top:32px}.plotfoot{display:none;margin:0}.plotfoot:has(#rotation:not([hidden])){display:flex;margin-top:8px;justify-content:flex-end}.observations{margin-top:20px}.contrib-track{position:relative}.contrib-track.signed i{position:absolute;left:50%}.contrib-track.signed i.negative{left:auto;right:50%;background:#687b9e}.contrib-row{min-height:28px}.contrib-row.largest b{color:var(--blue)}.contrib-row.current{background:#e8edf9}.heatScroll{max-width:100%}#matrixWarning{font-size:12px;color:var(--muted);margin:8px 0}.visual-head #scale{line-height:1.45}@media(min-width:1050px){#matrixPanel #matrixWarning{grid-column:1;grid-row:4}}@media(max-width:1000px){header{padding-left:20px;padding-right:20px}}@media(max-width:720px){header{height:52px;min-height:52px;padding:0 16px;flex-wrap:nowrap;align-items:stretch}nav{gap:20px;align-self:stretch}nav button{padding:2px 0 0}.inspector{min-height:0}.field{padding-top:22px}.visual-head #scale{font-size:11px}}
+</style>
+<style>
+body.exp-mode .inspector{display:none}
+body.exp-mode .layout{display:block}
+body.exp-mode .field{max-width:1500px;margin:0 auto;padding:32px 48px 52px}
+.exp-head{display:grid;gap:12px;max-width:1000px}.exp-head h1{font-size:clamp(34px,3.4vw,52px)}
+.exp-lead{font-size:15px;line-height:1.55;color:var(--muted);max-width:850px}
+.exp-controls{display:grid;grid-template-columns:minmax(180px,1.15fr) minmax(170px,1fr) minmax(180px,1fr) 180px 78px;gap:12px;align-items:end;margin:26px 0 10px;padding:16px 18px;background:#f9fafc;border:1px solid #d5dbe2}
+.exp-controls .control{color:var(--muted)}
+.exp-controls .primary,.exp-controls .secondary{height:36px;padding:0 13px;flex:none}
+.exp-controls .primary{display:flex;align-items:center;justify-content:space-between}
+.exp-controls button:disabled{opacity:.42}
+.exp-protocol{font:11px/1.5 var(--mono);color:var(--muted);margin-top:8px}
+.exp-status{font-size:13px;color:var(--muted);margin:16px 0 4px;min-height:20px}
+.exp-cards{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;margin:16px 0 8px}
+.exp-card{border:1px solid var(--hair);background:#fff;padding:13px 14px;min-height:92px;display:grid;align-content:space-between;gap:9px}
+.exp-card span{font-size:11px;line-height:1.35;color:var(--muted);text-transform:uppercase;letter-spacing:.035em}
+.exp-card strong{font-weight:500;font-size:17px;line-height:1.15;letter-spacing:-.02em}.exp-card strong.small{font-size:14px;letter-spacing:0}.exp-card small{font-size:11px;line-height:1.35;color:var(--muted)}
+.exp-block{margin-top:32px;padding-top:20px;border-top:1px solid var(--hair)}
+.exp-block-head{display:flex;align-items:baseline;justify-content:space-between;gap:18px}
+.exp-block-head h2{font-size:25px;font-weight:500;letter-spacing:-.035em}
+.exp-block-head span{font:11px/1.45 var(--mono);color:var(--muted);text-align:right}
+.exp-chart{margin-top:14px;background:#f9fafc;border:1px solid #d5dbe2;padding:8px 10px}
+.exp-chart svg{display:block;width:100%;height:auto}
+.exp-chart .no-data{padding:28px 20px;color:var(--muted);font-size:13px}
+.exp-table-wrap{margin-top:12px;overflow:auto;border:1px solid var(--hair)}
+.exp-table{width:100%;border-collapse:collapse;font-size:13px}
+.exp-table th{font-size:11px;font-weight:500;letter-spacing:.03em;text-transform:uppercase;color:var(--muted);text-align:left;padding:10px 12px;border-bottom:1px solid var(--hair);background:#f9fafc;white-space:nowrap}
+.exp-table td{padding:9px 12px;border-bottom:1px solid #edf0f3;white-space:nowrap}
+.exp-table tr:last-child td{border-bottom:0}
+.exp-table td.num,.exp-table th.num{text-align:right;font-family:var(--mono);font-variant-numeric:tabular-nums}
+.exp-table tbody tr:hover{background:#f6f8fd}
+.exp-empty{font-size:13px;color:var(--muted);padding:20px 0}
+@media(max-width:1100px){.exp-controls{grid-template-columns:repeat(3,minmax(0,1fr))}.exp-controls .primary{grid-column:1/3}.exp-controls .secondary{grid-column:3}.exp-cards{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:720px){body.exp-mode .field{padding:22px 16px 38px}.exp-controls{grid-template-columns:1fr 1fr}.exp-controls .control:first-child,.exp-controls .control:nth-child(2),.exp-controls .primary,.exp-controls .secondary{grid-column:auto}.exp-controls .primary{grid-column:1/2}.exp-cards{grid-template-columns:repeat(2,minmax(0,1fr))}.exp-block-head{display:grid;gap:7px}.exp-block-head span{text-align:left}}
+</style></head>
+<body><header><nav aria-label="Режим работы"><button id="tabPair" class="active" aria-pressed="true"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.3"><path d="m3.3 13 10-9"/><circle cx="3" cy="13" r="2"/><circle cx="14" cy="4" r="2"/></svg>Сравнение пары</button><button id="tabMatrix" aria-pressed="false"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="2.8" y="2.8" width="4.3" height="4.3"/><rect x="10.9" y="2.8" width="4.3" height="4.3"/><rect x="2.8" y="10.9" width="4.3" height="4.3"/><rect x="10.9" y="10.9" width="4.3" height="4.3"/></svg>Матрица и соседи</button><button id="tabExperiments" aria-pressed="false"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M3 15V9m4 6V4m4 11v-4m4 4V6"/></svg>Эксперименты</button></nav></header>
+<div id="error" role="alert" hidden></div><main class="layout"><div class="field"><section id="pairPanel"><h1 id="methodTitle">Евклидово расстояние</h1><div class="visual-head"><div id="geomTitle"></div></div><div id="plot"></div><div class="plotfoot"><label id="rotation" hidden>Поворот <input id="rot" type="range" min="-180" max="180" value="34" aria-label="Угол поворота 3D"></label></div><div class="observations"><div class="result"><strong id="score" aria-live="polite">…</strong><div><span id="outLabel"></span><div id="metricDetails" hidden></div></div></div><article class="steps"><div class="stepheading"><h2>Шаги вычисления</h2><div class="stepnav"><button id="prev" aria-label="Предыдущий шаг">←</button><span id="stepnum"></span><button id="next" aria-label="Следующий шаг">→</button></div></div><div id="stepTitle"></div><p id="stepInfo"></p><div class="progress"><div id="stepbar"></div></div></article></div></section>
+<section id="matrixPanel" hidden><h1>Матрица сходства</h1><div class="visual-head"><strong>Попарные значения</strong><span id="scale"></span></div><div class="tabletop"><div class="heatScroll"><table id="heat" aria-label="Матрица попарного сходства"></table></div><div class="heatlegend"><span>0 · различны</span><i></i><span>1 · сходны</span></div></div><p id="matrixWarning" role="status" hidden></p><article class="neighborblock"><div class="neighhead"><h2>Ближайшие соседи</h2><label>Для объекта <select id="query"></select></label></div><div id="neighbors"></div></article></section>
+<section id="experimentsPanel" hidden><div class="exp-head"><h1>Эксперименты</h1><p class="exp-lead">Сравните меры на ирисах Фишера, химических векторах и коротких SMS. Программа выполнит стратифицированную проверку k-NN и три варианта k-средних, покажет точность, macro-F1, ARI и влияние масштабирования.</p></div>
+<div class="exp-controls"><label class="control">Набор данных<select id="expDataset"></select></label><label class="control">Задача<select id="expTask"><option value="both">k-NN и k-means</option><option value="knn">Только k-NN</option><option value="kmeans">Только k-means</option></select></label><label class="control">Нормализация<select id="expNorm"><option value="all">Все варианты</option><option value="none">Без нормировки</option><option value="l2">L₂-нормировка строк</option><option value="zscore">Стандартизация (z)</option></select></label><button id="runExperiments" class="primary">Запустить <span>→</span></button><button id="downloadExperiments" class="secondary" disabled>JSON</button></div>
+<p id="expProtocol" class="exp-protocol"></p><div id="expStatus" class="exp-status">Выберите набор данных и запустите расчёт.</div>
+<div id="expResult" hidden><div id="expSummary" class="exp-cards"></div>
+<section id="expKnnBlock" class="exp-block"><div class="exp-block-head"><h2>Классификация k-NN</h2><span id="expKnnNote"></span></div><div id="expKnnChart" class="exp-chart"></div><div id="expKnnTable" class="exp-table-wrap"></div></section>
+<section id="expKmeansBlock" class="exp-block"><div class="exp-block-head"><h2>Кластеризация</h2><span id="expKmeansNote"></span></div><div id="expKmeansChart" class="exp-chart"></div><div id="expKmeansTable" class="exp-table-wrap"></div></section></div>
+</section></div>
+<aside class="inspector"><div class="title"><h2>Параметры</h2><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M2 5h6m4 0h6M2 15h11m4 0h1"/><circle cx="10" cy="5" r="2"/><circle cx="15" cy="15" r="2"/></svg></div><div class="controls"><label class="control">Набор примеров<select id="example"></select></label><label class="control">Тип объектов<select id="kind"><option value="vector">Числовые векторы</option><option value="text">Строки</option><option value="set">Множества</option></select></label><label class="control">Мера сравнения<select id="metric"></select></label><label class="control">Нормализация<select id="norm"><option value="none">Без нормализации</option><option value="l2">До единичной длины (L₂)</option></select></label></div>
+<section class="box pair-only"><h2>Объекты</h2><div class="pairinputs"><label class="control">A <textarea id="a" rows="1" autocomplete="off" spellcheck="false"></textarea></label><label class="control">B <textarea id="b" rows="1" autocomplete="off" spellcheck="false"></textarea></label></div><p id="inputHint"></p><div class="actions"><button id="go" class="primary">Рассчитать <span>↵</span></button><button id="loadPair" class="secondary">Импорт CSV</button></div></section>
+<section class="box matrix-only"><h2>Данные набора</h2><textarea id="csv" spellcheck="false" aria-label="Коллекция в формате CSV"></textarea><p id="csvHint"></p><div class="actions"><button id="runMatrix" class="primary">Построить карту <span>→</span></button><button id="loadMatrix" class="secondary">Импорт CSV</button></div></section>
+<section class="box dictionary"><h2>Определение</h2><p id="methodDesc" class="help"></p><div id="formula" class="formula"></div></section></aside></main><input type="file" id="file" accept=".csv,text/csv" hidden>
+
+<script>
+"use strict";
+const $ = id => document.getElementById(id);
+const fmt = x => (x == null ? "—" : Number(x).toLocaleString("ru-RU", {maximumSignificantDigits: 6}));
+let cfg, demo, current, matrix, step = 0, tab = "pair", revP = 0, revM = 0, experimentReport = null, experimentLoading = false;
+const NS = "http://www.w3.org/2000/svg";
+
+function sv(tag, attrs = {}, txt) {
+  let e = document.createElementNS(NS, tag);
+  Object.entries(attrs).forEach(([k, v]) => e.setAttribute(k, v));
+  if (txt !== undefined) e.textContent = txt;
+  return e;
+}
+function elem(tag, txt) {
+  let e = document.createElement(tag);
+  if (txt !== undefined) e.textContent = txt;
+  return e;
+}
+function option(id, label) { return new Option(label, id); }
+function err(x) { $("error").textContent = x || ""; $("error").hidden = !x; }
+
+async function api(name, body) {
+  const r = await fetch("/api/" + name, {
+    method: "POST",
+    headers: {"Content-Type": "application/json"},
+    body: JSON.stringify(body)
+  });
+  if(!(r.headers.get("content-type")||"").includes("application/json"))
+    throw Error(name === "import" ? "Не удалось прочитать CSV. Проверьте первую строку и разделители." : "Сервер не вернул результат. Повторите расчёт.");
+  const data = await r.json();
+  if (!r.ok) throw Error(data.error || "Ошибка вычисления");
+  return data;
+}
+
+const settings = () => ({metric: $("metric").value, kind: $("kind").value, norm: $("norm").value});
+
+function method() {
+  const m = cfg.metrics[$("metric").value], kind = $("kind").value;
+  $("methodTitle").textContent = ({"euclidean":"Евклидово расстояние","manhattan":"Манхэттенское расстояние","cosine":"Косинусное сходство","chebyshev":"Расстояние Чебышева","hamming":"Расстояние Хэмминга","jaccard":"Сходство Жаккара","levenshtein":"Расстояние Левенштейна","jaro_winkler":"Сходство Джаро–Винклера"})[$("metric").value] || m.label;
+  $("methodDesc").textContent = m.description;
+  $("formula").textContent = m.formula;
+  $("norm").disabled = kind !== "vector" || ["hamming", "jaccard"].includes($("metric").value);
+  if ($("norm").disabled) $("norm").value = "none";
+  $("inputHint").textContent = kind === "vector"
+    ? "Координаты через пробел или запятую. Дробная часть отделяется точкой."
+    : kind === "set"
+      ? "Перечислите элементы через запятую. Повтор элемента не меняет множество."
+      : "Введите строки. Регистр и пробелы учитываются; пустые строки допустимы.";
+  $("csvHint").textContent = kind === "vector"
+    ? "Первая строка: id,x,y,… . Каждая строка ниже — отдельный объект. От 2 до 40 объектов."
+    : "Первая строка: id,text. Значения с запятыми заключайте в кавычки; id должен быть уникальным.";
+}
+
+function metricsList(preferred) {
+  const k = $("kind").value;
+  const names = cfg.order.filter(n => cfg.metrics[n].kinds.includes(k));
+  $("metric").replaceChildren(...names.map(n => option(n, cfg.metrics[n].label)));
+  $("metric").value = names.includes(preferred) ? preferred : names[0];
+  method();
+}
+
+async function applyDemo(key) {
+  demo = cfg.examples[key];
+  $("example").value = key;
+  $("kind").value = demo.kind;
+  $("norm").value = "none";
+  metricsList(demo.metric);
+  $("csv").value = demo.csv;
+  const t = await api("import", {csv: demo.csv, kind: demo.kind});
+  $("a").value = t.rows[0].raw;
+  $("b").value = t.rows[1].raw;
+  matrix = null;
+  if (tab === "pair") await runPair();
+  else await runMatrix(0);
+}
+
+function displayErr(e) { err(e.message || "Не удалось выполнить вычисление."); }
+
+async function runPair() {
+  const version = ++revP; err("");
+  const input = {...settings(), a: $("a").value, b: $("b").value};
+  try {
+    const x = await api("pair", input);
+    if (version !== revP) return;
+    current = {...x, input}; step = 0;
+    let m = cfg.metrics[input.metric];
+    $("outLabel").textContent = input.metric === "cosine" ? "Косинусное сходство" : m.type;
+    $("score").textContent = fmt(x.value);
+    renderStep(); renderPlot();
+  } catch (e) {
+    if (version !== revP) return;
+    current = null;
+    $("score").textContent = "—";
+    $("plot").replaceChildren();
+    $("geomTitle").textContent = "";
+    $("rotation").hidden = true;
+    $("metricDetails").replaceChildren();
+    $("metricDetails").hidden = true;
+    renderStep(); displayErr(e);
+  }
+}
+
+function renderStep() {
+  const l = current?.steps || [], obj = l[step];
+  $("stepnum").textContent = l.length ? (step + 1) + " / " + l.length : "0 / 0";
+  $("stepTitle").textContent = obj?.title || "";
+  $("stepInfo").textContent = obj?.info || "";
+  $("stepbar").style.width = (l.length ? 100 * (step + 1) / l.length : 0) + "%";
+  $("prev").disabled = !l.length || step === 0;
+  $("next").disabled = !l.length || step === l.length - 1;
+}
+
+/* ---------- geometry / contribution rendering ---------- */
+const vectorMetrics = new Set(["euclidean", "manhattan", "chebyshev", "cosine"]);
+const axisNames = ["x", "y", "z"];
+const palette = {a: "#243454", b: "#234ad8", measure: "#234ad8", muted: "#8d97a7", virtual: "#acb4c0", axis: "#8692a3"};
+const metricNames = {
+  euclidean: "Евклидов отрезок",
+  manhattan: "Маршрут вдоль осей",
+  chebyshev: "Наибольшее изменение координаты",
+  cosine: "Угол между направлениями"
+};
+const deltaOf = (a, b) => a.map((x, i) => Math.abs(x - b[i]));
+function compact(x) {
+  if (x === null || x === undefined) return "—";
+  if (x !== 0 && (Math.abs(x) < .001 || Math.abs(x) >= 100000))
+    return x.toExponential(3).replace(/\.?0+e/, "e").replace(".", ",");
+  return fmt(x);
+}
+const axisName = (i, n) => n <= 3 ? axisNames[i] : "x" + (i + 1);
+const theta = x => Math.acos(Math.max(-1, Math.min(1, x))) * (180 / Math.PI);
+const titleBy = (metric, g) => metricNames[metric] + (g ? (g.a.length === 3 ? " · 3D" : " · 2D") : "");
+const coordName = (i, n) => "|Δ" + axisName(i, n) + "|";
+
+function renderMetricDetails(a, b) {
+  const n = a.length, m = current.input.metric, all = deltaOf(a, b), d = current.value;
+  const box = $("metricDetails");
+  box.replaceChildren(); box.hidden = false;
+  let expr = "", hint = "";
+  const list = all.map(compact), value = compact(d);
+  if (m === "euclidean") {
+    expr = (n <= 4 ? "√(" + list.map(x => x + "²").join(" + ") + ")" : "√(ΣΔᵢ²)") + " = " + value;
+    hint = n <= 3 ? all.map((x, i) => coordName(i, n) + " = " + compact(x)).join(" · ") : "Складываем квадраты разностей и извлекаем корень.";
+  } else if (m === "manhattan") {
+    expr = (n <= 4 ? list.join(" + ") : "Σ|Δᵢ|") + " = " + value;
+    hint = n <= 3 ? "Каждый синий участок даёт один вклад в сумму." : "Складываем модули изменений по всем координатам.";
+  } else if (m === "chebyshev") {
+    expr = (n <= 4 ? "max(" + list.join("; ") + ")" : "max |Δᵢ|") + " = " + value;
+    const ids = all.map((x, i) => x === d ? axisName(i, n) : null).filter(Boolean);
+    hint = d === 0 ? "Все координаты совпадают." : "Максимум: " + ids.slice(0, 8).join(", ") + (ids.length > 8 ? " и ещё " + (ids.length - 8) : "") + ".";
+  } else {
+    expr = "1 − cos θ = " + compact(current.distance);
+    hint = d === null ? "Без направления нулевого вектора обе меры не определены." : "Это отдельный показатель несходства, не длина дуги или отрезок.";
+  }
+  box.append(elem("strong", expr), elem("span", hint));
+}
+
+function renderContributions(a, b) {
+  const m = current.input.metric, n = a.length, all = deltaOf(a, b);
+  let data = all, measureLabel = "Модуль изменения координаты";
+  if (m === "euclidean") { data = all.map(x => x * x); measureLabel = "Квадрат разности Δᵢ²"; }
+  if (m === "cosine") {
+    const la = Math.hypot(...a), lb = Math.hypot(...b);
+    if (!la || !lb) {
+      const msg = elem("p", "Вклады не определены: у одного из векторов нет направления.");
+      msg.className = "contrib-empty"; $("plot").replaceChildren(msg); return;
+    }
+    data = a.map((x, i) => (x / la) * (b[i] / lb));
+    measureLabel = "Вклад aᵢbᵢ / (‖A‖₂ ‖B‖₂) в косинус";
+  }
+  const cap = elem("div", measureLabel); cap.className = "contrib-cap";
+  const list = elem("div"); list.className = "contrib-list";
+  list.setAttribute("role", "list");
+  list.setAttribute("aria-label", measureLabel + " для " + n + " координат");
+  const peak = Math.max(...data.map(Math.abs)) || 1, active = current.steps[step]?.index;
+  data.forEach((v, i) => {
+    const row = elem("div"); row.className = "contrib-row"; row.setAttribute("role", "listitem");
+    const ismax = m === "chebyshev" && v === current.value;
+    if (i === active) row.classList.add("current");
+    if (ismax) row.classList.add("largest");
+    const bar = elem("span"); bar.className = "contrib-track" + (m === "cosine" ? " signed" : "");
+    const fill = elem("i"); fill.className = v < 0 ? "negative" : "positive";
+    fill.style.setProperty("--w", (Math.abs(v) / peak * (m === "cosine" ? 50 : 100)) + "%");
+    fill.setAttribute("aria-hidden", "true"); bar.append(fill);
+    row.append(elem("b", axisName(i, n)), bar, elem("span", compact(v) + (ismax ? " · max" : "")));
+    list.append(row);
+  });
+  $("plot").replaceChildren(cap, list);
+}
+
+function parseForTokens(raw, kind) {
+  if (kind === "set") {
+    return raw.split(/[,;]/)
+      .map(s => s.replace(/^[\s\u001c-\u001f]+|[\s\u001c-\u001f]+$/g, ""))
+      .filter(Boolean);
+  }
+  if (kind === "text") {
+    return Array.from(raw);
+  }
+  const t = raw.replace(/^[\s\u001c-\u001f]+|[\s\u001c-\u001f]+$/g, "");
+  return t ? t.split(/[\s\u001c-\u001f]+|[,;]/) : [];
+}
+
+function renderPlot() {
+  if (!current) return;
+  const {metric: m, kind} = current.input, g = current.geometry;
+  const geo = kind === "vector" && vectorMetrics.has(m);
+  const title = $("geomTitle"); title.replaceChildren();
+  $("rotation").hidden = !(geo && g && g.a.length === 3);
+  $("metricDetails").hidden = true; $("metricDetails").replaceChildren();
+
+  if (geo) {
+    // The pair API returns spatial coordinates only for 2D and 3D. For the
+    // dimension-contribution view, parse the same already-validated UI values.
+    const readCoords = raw => {
+      const decimal = ch => { const cp=ch.codePointAt(0); let start=cp; while(start>0 && /\p{Nd}/u.test(String.fromCodePoint(start-1))) start--; return String((cp-start)%10); };
+      const v = parseForTokens(raw, "vector").map(t => Number(t.replace(/_/g,"").replace(/\p{Nd}/gu,decimal)));
+      const L = current.input.norm === "l2" ? Math.hypot(...v) : 0;
+      return L ? v.map(x=>x/L) : v;
+    };
+    const a = g ? g.a : readCoords(current.input.a);
+    const b = g ? g.b : readCoords(current.input.b);
+    const angle = m !== "cosine" || current.value === null ? null : g ? g.degrees : theta(current.value);
+    const chip = m === "cosine"
+      ? "θ = " + (angle === null ? "не определён" : compact(angle) + "°")
+      : (m === "euclidean" ? "d₂" : m === "manhattan" ? "d₁" : "d∞") + "(A, B) = " + compact(current.value);
+    title.append(elem("b", g ? titleBy(m, g) : "Вклад координат · " + a.length + "D"), elem("span", chip));
+    if (g) drawGeometry(g); else renderContributions(a, b);
+    renderMetricDetails(a, b);
+    return;
+  }
+
+  title.append(elem("b", kind === "text" ? "Последовательности символов" : kind === "set" ? "Элементы множеств" : "Координаты признаков"), elem("span", "A / B"));
+  const plot = $("plot"); plot.replaceChildren();
+  [current.input.a, current.input.b].forEach((raw, idx) => {
+    const parsed = parseForTokens(raw, kind);
+    const line = elem("div"); line.className = "tokenrow";
+    line.append(elem("strong", idx ? "B" : "A"));
+    const tokens = elem("div"); tokens.className = "tokens";
+    (parsed.length ? parsed : ["∅"]).forEach((v, i) => {
+      const item = elem("span", v === " " ? "␠" : String(v));
+      if (current.steps[step]?.index === i && !(idx === 1 && m === "jaro_winkler")) item.className = "lit";
+      tokens.append(item);
+    });
+    line.append(tokens); plot.append(line);
+  });
+
+}
+
+/* ---------- 2D/3D SVG plotting ---------- */
+function drawGeometry(g) {
+  const m = current.input.metric;
+  if (!vectorMetrics.has(m)) return;
+  const a = g.a, b = g.b, n = a.length, three = n === 3, az = Number($("rot").value) * Math.PI / 180, el = .62;
+  const w = $("plot").clientWidth < 515 ? 412 : 652, h = 277;
+  const curve = sv("svg", {viewBox: "0 0 " + w + " " + h, class: "distance-plot", role: "img",
+    "aria-label": titleBy(m, g) + (m === "cosine" ? "" : "; d = " + compact(current.value))});
+  curve.append(sv("title", {}, titleBy(m, g) + (m === "cosine" ? "" : "; d = " + compact(current.value))));
+  curve.append(sv("rect", {x: 1, y: 1, width: w - 2, height: h - 2, rx: 11, fill: "#f8fafc", stroke: "#d5dbe2"}));
+  const zero = Array(n).fill(0), diff = deltaOf(a, b);
+  const low0 = a.map((x, i) => Math.min(0, x, b[i])), high0 = a.map((x, i) => Math.max(0, x, b[i]));
+  const span = Math.max(...high0.map((v, i) => v - low0[i])) || 1;
+  const order = Math.pow(10, Math.floor(Math.log10(span / 5))), q = span / (5 * order);
+  const tick = order * (q <= 1 ? 1 : q <= 2 ? 2 : q <= 5 ? 5 : 10);
+  const low = low0.map((v, i) => v === 0 && high0[i] === 0 ? -tick : Math.floor(v / tick) * tick);
+  const high = high0.map((v, i) => v === 0 && low0[i] === 0 ? tick : Math.ceil(v / tick) * tick);
+  const min = low.map(x => x - .42 * tick), max = high.map(x => x + .42 * tick);
+  const cA = Math.cos(az), sA = Math.sin(az), sE = Math.sin(el), cE = Math.cos(el);
+  function project(p) {
+    if (!three) return [p[0], -p[1]];
+    return [p[0] * cA - p[1] * sA, (p[0] * sA + p[1] * cA) * sE - p[2] * cE];
+  }
+  const corners = Array.from({length: 1 << n}, (_, mask) => project(a.map((_, i) => mask & (1 << i) ? max[i] : min[i])));
+  const px = corners.map(v => v[0]), py = corners.map(v => v[1]);
+  const x0 = Math.min(...px), x1 = Math.max(...px), y0 = Math.min(...py), y1 = Math.max(...py);
+  const k = Math.min((w - 85) / (x1 - x0), (h - 58) / (y1 - y0));
+  const at = p => {
+    const [x, y] = project(p);
+    return [w / 2 + k * (x - (x0 + x1) / 2), h / 2 + k * (y - (y0 + y1) / 2)];
+  };
+  function line(p, q, attr) {
+    const [x1, y1] = at(p), [x2, y2] = at(q);
+    const s = sv("line", {x1, y1, x2, y2, "stroke-linecap": "round", ...attr});
+    curve.append(s); return s;
+  }
+  function text(q, label, color, size = 13, dx = 0, dy = 0) {
+    const [x, y] = at(q);
+    curve.append(sv("text", {x: x + dx, y: y + dy, fill: color, "font-size": size, "font-weight": 650, class: "graph-ink"}, label));
+  }
+  const clamp = (val, lo, hi) => Math.max(lo, Math.min(hi, val));
+  function badge(seg, txt, col, dy = 0) {
+    const [sx, sy] = at(seg[0]), [ex, ey] = at(seg[1]), dx = ex - sx, eY = ey - sy;
+    const d = Math.hypot(dx, eY) || 1;
+    let nx = -eY / d, ny = dx / d;
+    if (ny > 0) { nx = -nx; ny = -ny; }
+    let x = (sx + ex) / 2 + nx * 16, y = (sy + ey) / 2 + ny * 16 + dy;
+    const box = Math.min(w - 32, Math.max(55, txt.length * 7 + 18));
+    x = clamp(x, 10 + box / 2, w - 10 - box / 2); y = clamp(y, 17, h - 17);
+    const node = sv("g", {class: "measure-label"});
+    node.append(sv("rect", {x: x - box / 2, y: y - 12, width: box, height: 24, rx: 7, fill: "#fff", stroke: col, "stroke-opacity": .28}));
+    node.append(sv("text", {x, y: y + 4.4, fill: col, "font-size": 13, "font-weight": 740, "text-anchor": "middle"}, txt));
+    curve.append(node);
+  }
+  const pp = (x, y) => three ? [x, y, 0] : [x, y];
+  for (let i = 0; i < 2; i++) {
+    const from = Math.round(low[i] / tick), to = Math.round(high[i] / tick);
+    for (let j = from; j <= to; j++) {
+      if (j === 0) continue;
+      const val = j * tick;
+      const u = i === 0 ? pp(val, min[1]) : pp(min[0], val);
+      const z = i === 0 ? pp(val, max[1]) : pp(max[0], val);
+      line(u, z, {stroke: "#dce2e9", "stroke-width": 1});
+      if (!three) text(i === 0 ? pp(val, 0) : pp(0, val), compact(val), "#697586", 9, i === 0 ? 2 : 5, i === 0 ? 13 : -5);
+    }
+  }
+  for (let i = 0; i < n; i++) {
+    const p = zero.slice(), q = zero.slice();
+    p[i] = min[i]; q[i] = max[i];
+    line(p, q, {stroke: palette.axis, "stroke-width": three ? 1.1 : 1});
+    text(q, axisNames[i], "#536174", 13, 5, -4);
+  }
+  const segments = []; let z = a.slice();
+  for (let i = 0; i < n; i++) {
+    const next = z.slice(); next[i] = b[i];
+    segments.push({from: z, to: next, i, v: diff[i]});
+    z = next;
+  }
+  const currentIndex = current.steps[step]?.index;
+  let identical = false, lateLabels = [];
+  const caption = "d = " + compact(current.value);
+  if (m === "cosine") {
+    const la = Math.hypot(...a), lb = Math.hypot(...b);
+    if (la && lb && g.degrees !== null && g.degrees > 1e-5) {
+      const v = a.map(x => x / la), f = b.map(x => x / lb), rad = g.degrees * Math.PI / 180;
+      let t = f.map((x, i) => x - Math.cos(rad) * v[i]), rl = Math.hypot(...t);
+      if (rl < 1e-10) {
+        if (three) {
+          const idx = v.reduce((best, x, i) => Math.abs(x) < Math.abs(v[best]) ? i : best, 0);
+          t = v.map((x, i) => (i === idx ? 1 : 0) - v[idx] * x);
+        } else t = [-v[1], v[0]];
+        rl = Math.hypot(...t);
+      }
+      t = t.map(x => x / rl);
+      const length = .33 * Math.min(la, lb);
+      const pts = Array.from({length: 41}, (_, i) => v.map((x, j) => length * (x * Math.cos(rad * i / 40) + t[j] * Math.sin(rad * i / 40))));
+      curve.append(sv("polyline", {points: pts.map(p => at(p).join(",")).join(" "), fill: "none", stroke: palette.measure, "stroke-width": 3, class: "cosine-arc"}));
+    }
+    for (const [x, color] of [[a, palette.a], [b, palette.b]]) {
+      const p = at(zero), q = at(x), dx = q[0] - p[0], dy = q[1] - p[1], d = Math.hypot(dx, dy);
+      if (d < 3) continue;
+      line(zero, x, {stroke: color, "stroke-width": 3});
+      const u = dx / d, v = dy / d;
+      curve.append(sv("polygon", {points: [q, [q[0] - 9 * u + 3.5 * v, q[1] - 9 * v - 3.5 * u], [q[0] - 9 * u - 3.5 * v, q[1] - 9 * v + 3.5 * u]].map(p => p.join(",")).join(" "), fill: color}));
+    }
+  } else if (current.value === 0) {
+    identical = true;
+    lateLabels.push([[a, b], "A = B · " + caption, palette.measure, -20]);
+  } else if (m === "euclidean") {
+    segments.filter(s => s.v > 0).forEach(s =>
+      line(s.from, s.to, {class: "distance-guide", stroke: s.i === currentIndex ? "#92af9e" : "#aabbb0",
+        "stroke-width": s.i === currentIndex ? 2 : 1.55, "stroke-dasharray": "5 5"}));
+    const l = line(a, b, {class: "distance-segment l2-segment", stroke: palette.measure, "stroke-width": 4.3});
+    l.append(sv("title", {}, "Евклидово расстояние: " + caption));
+    lateLabels.push([[a, b], caption, palette.measure, -2]);
+  } else if (m === "manhattan" || m === "chebyshev") {
+    const clev = m === "chebyshev";
+    for (const s of segments.filter(s => s.v > 0)) {
+      const on = !clev || s.v === current.value;
+      line(s.from, s.to, {class: on ? "distance-segment " + (clev ? "linf-maximum" : "l1-segment") : "distance-guide",
+        "data-axis": axisNames[s.i], stroke: on ? palette.measure : palette.virtual,
+        "stroke-width": on ? (s.i === currentIndex ? 4.8 : 4) : 1.55, ...(on ? {} : {"stroke-dasharray": "5 5"})});
+      if (on) {
+        const u = at(s.from), v = at(s.to);
+        if (Math.hypot(v[0] - u[0], v[1] - u[1]) > 35)
+          lateLabels.push([[s.from, s.to], coordName(s.i, n) + " = " + compact(s.v), palette.measure, 0]);
+      }
+    }
+  }
+  function point(p, label, col, dx, dy) {
+    const [x, y] = at(p);
+    const c = sv("circle", {cx: x, cy: y, r: 5.7, fill: col, stroke: "#fff", "stroke-width": 1.5, class: "graph-point"});
+    c.append(sv("title", {}, label + " = (" + p.map(compact).join("; ") + ")"));
+    curve.append(c);
+    if (label) text(p, label, col, 15, dx, dy);
+  }
+  if (identical) { point(a, "", palette.measure, 0, 0); }
+  else {
+    const ap = at(a), bp = at(b), tooClose = Math.hypot(ap[0] - bp[0], ap[1] - bp[1]) < 14;
+    point(a, "A", palette.a, tooClose ? -21 : 7, tooClose ? 15 : -8);
+    point(b, "B", palette.b, 8, -8);
+  }
+  lateLabels.forEach(item => badge(...item));
+  $("plot").replaceChildren(curve);
+}
+
+/* ---------- matrix ---------- */
+async function runMatrix(q = 0) {
+  const version = ++revM; err("");
+  const input = {...settings(), csv: $("csv").value, query: q};
+  try {
+    const x = await api("matrix", input);
+    if (version !== revM) return;
+    matrix = x;
+    $("scale").textContent = x.scale;
+    $("query").replaceChildren(...x.rows.map((r, i) => option(i, r.label)));
+    $("query").value = q;
+    const n = x.rows.length;
+    let table = $("heat"); table.replaceChildren(); table.style.minWidth = n > 4 ? (72 + n * 68) + "px" : "";
+    const head = elem("tr"); head.append(elem("th", "ID"));
+    for (let i = 0; i < n; i++) {
+      let c = elem("th", x.rows[i].label); c.title = x.rows[i].label; head.append(c);
+    }
+    table.append(head);
+    for (let i = 0; i < n; i++) {
+      let tr = elem("tr"); if (i === q) tr.className = "selected";
+      let name = elem("th", x.rows[i].label); name.scope = "row"; tr.append(name);
+      for (let j = 0; j < n; j++) {
+        const s = x.matrix[i][j], cell = elem("td");
+        const bt = elem("button", s === null ? "—" : s.toLocaleString("ru-RU", {minimumFractionDigits: 2, maximumFractionDigits: 2}));
+        if (s !== null) {
+          const hi = [35, 74, 216], lo = [237, 241, 247];
+          let c = lo.map((z, k) => Math.round(z + (hi[k] - z) * s));
+          bt.style.background = "rgb(" + c.join(",") + ")";
+          bt.style.color = s > .62 ? "white" : "#192537";
+        }
+        bt.title = x.rows[i].label + " / " + x.rows[j].label + ": " + (s === null ? "не определено" : "значение меры " + fmt(x.raw[i][j]) + "; S=" + fmt(s));
+        bt.setAttribute("aria-label", bt.title);
+        bt.onclick = () => { $("a").value = x.rows[i].raw; $("b").value = x.rows[j].raw; setTab("pair"); };
+        cell.append(bt); tr.append(cell);
+      }
+      table.append(tr);
+    }
+    $("matrixWarning").hidden = !x.missing;
+    $("matrixWarning").textContent = x.missing ? "Не определено пар: " + x.missing : "";
+    $("neighbors").replaceChildren();
+    if (!x.neighbors.length) $("neighbors").append(elem("p", "Нет сравнимых объектов."));
+    x.neighbors.slice(0, 5).forEach((r, i) => {
+      let d = elem("div"); d.className = "neighbor";
+      d.append(elem("b", (i + 1) + ". " + r.label),
+        elem("em", (cfg.metrics[input.metric].type === "Сходство" ? "s" : "d") + " = " + fmt(r.value)));
+      $("neighbors").append(d);
+    });
+  } catch (e) {
+    if (version !== revM) return;
+    matrix = null;
+    $("heat").replaceChildren(); $("neighbors").replaceChildren(); $("query").replaceChildren();
+    $("scale").textContent = ""; $("matrixWarning").hidden = true; $("matrixWarning").textContent = "";
+    displayErr(e);
+  }
+}
+
+/* ---------- experiments ---------- */
+const expNormColors = {none: "#c9d6f7", l2: "#7894e8", zscore: "#234ad8"};
+const expNormShort = {none: "Без нормировки", l2: "L₂-нормировка", zscore: "Стандартизация (z)"};
+const expValue = (x, digits) => x == null ? "—" : x.toLocaleString("ru-RU", {minimumFractionDigits: digits, maximumFractionDigits: digits});
+
+function expTable(rows, columns) {
+  if (!rows.length) {
+    const empty = elem("p", "Для выбранного фильтра нет строк.");
+    empty.className = "exp-empty";
+    return empty;
+  }
+  const table = elem("table"); table.className = "exp-table";
+  const head = elem("thead"), headRow = elem("tr");
+  columns.forEach(c => {
+    const th = elem("th", c.label); if (c.num) th.className = "num"; headRow.append(th);
+  });
+  head.append(headRow); table.append(head);
+  const body = elem("tbody");
+  rows.forEach(row => {
+    const tr = elem("tr");
+    columns.forEach(c => {
+      const td = elem("td", c.value(row)); if (c.num) td.className = "num"; tr.append(td);
+    });
+    body.append(tr);
+  });
+  table.append(body);
+  return table;
+}
+
+function expChart(container, rows, labelKey, valueKey, mode) {
+  container.replaceChildren();
+  if (!rows.length) {
+    const empty = elem("p", "Недостаточно данных для графика."); empty.className = "no-data"; container.append(empty); return;
+  }
+  const groups = new Map();
+  rows.forEach(r => {
+    const key = r[labelKey];
+    if (!groups.has(key)) groups.set(key, {label: key, rows: []});
+    groups.get(key).rows.push(r);
+  });
+  const groupList = [...groups.values()];
+  const present = ["none", "l2", "zscore"].filter(n => rows.some(r => r.norm === n));
+  const W = 1100, H = 344, pad = {l: 48, r: 18, t: 34, b: 64};
+  const plotW = W - pad.l - pad.r, plotH = H - pad.t - pad.b;
+  const yMax = mode === "knn" ? 100 : 1;
+  const svg = sv("svg", {viewBox: `0 0 ${W} ${H}`, role: "img",
+    "aria-label": mode === "knn" ? "Точность мер при разных способах нормировки" : "ARI при разных способах нормировки"});
+  svg.append(sv("title", {}, mode === "knn" ? "Точность k-NN" : "Согласованность кластеризации"));
+  svg.append(sv("rect", {x: 0, y: 0, width: W, height: H, fill: "#f9fafc"}));
+  for (let t = 0; t <= 4; t++) {
+    const y = pad.t + plotH - plotH * t / 4;
+    svg.append(sv("line", {x1: pad.l, y1: y, x2: W - pad.r, y2: y, stroke: t === 0 ? "#9aa7b8" : "#e2e7ee", "stroke-width": t === 0 ? 1.2 : 1}));
+    svg.append(sv("text", {x: pad.l - 8, y: y + 4, "text-anchor": "end", "font-size": 10.5, fill: "#6a7687"}, mode === "knn" ? String(yMax * t / 4) : (yMax * t / 4).toFixed(2)));
+  }
+  svg.append(sv("text", {x: W - pad.r, y: 17, "text-anchor": "end", "font-size": 10.5, fill: "#6a7687"}, mode === "knn" ? "Точность, %" : "ARI"));
+  let lx = pad.l;
+  present.forEach(norm => {
+    svg.append(sv("rect", {x: lx, y: 8, width: 10, height: 10, fill: expNormColors[norm], rx: 2}));
+    svg.append(sv("text", {x: lx + 15, y: 17, "font-size": 10.5, fill: "#576475"}, expNormShort[norm]));
+    lx += 29 + expNormShort[norm].length * 5.55;
+  });
+  const groupW = plotW / groupList.length;
+  groupList.forEach((group, gi) => {
+    const barSpace = groupW * .78;
+    const barW = barSpace / Math.max(1, present.length);
+    const start = pad.l + gi * groupW + (groupW - barSpace) / 2;
+    group.rows.forEach(row => {
+      const ni = present.indexOf(row.norm); if (ni < 0) return;
+      const raw = Number(row[valueKey]);
+      const score = mode === "knn" ? raw * 100 : raw;
+      const h = Math.max(0, plotH * Math.max(0, score) / yMax);
+      const x = start + ni * barW + 1, y = pad.t + plotH - h;
+      const bar = sv("rect", {x, y, width: Math.max(1, barW - 2), height: Math.max(1, h), fill: expNormColors[row.norm], rx: 2});
+      bar.append(sv("title", {}, `${row[labelKey]}, ${row.norm_label}: ${expValue(score, mode === "knn" ? 1 : 3)}`));
+      svg.append(bar);
+      if (h > 0) svg.append(sv("text", {x: x + barW / 2, y: y - 5, "text-anchor": "middle", "font-size": 9.5, fill: "#273441"}, expValue(score, mode === "knn" ? 1 : 3)));
+    });
+    svg.append(sv("text", {x: pad.l + gi * groupW + groupW / 2, y: H - 28, "text-anchor": "middle", "font-size": 11.5, fill: "#273441"}, group.label));
+  });
+  container.append(svg);
+}
+
+function expCard(label, value, note = "", small = false) {
+  const card = elem("div"); card.className = "exp-card";
+  const strong = elem("strong", value); if (small) strong.className = "small";
+  card.append(elem("span", label), strong, elem("small", note));
+  return card;
+}
+
+function initExperimentControls() {
+  if (!cfg.experiment) { $("tabExperiments").hidden = true; return; }
+  $("expDataset").replaceChildren(...cfg.experiment.datasets.map(d => option(d.key, d.label)));
+  $("expProtocol").textContent = `Протокол: ${cfg.experiment.protocol.folds}-кратная стратифицированная проверка · k-NN: k = ${cfg.experiment.protocol.k} · k-means: ${cfg.experiment.protocol.restarts} рестартов · seed = ${cfg.experiment.protocol.seed}`;
+  $("expDataset").onchange = renderExperiment;
+  $("expTask").onchange = renderExperiment;
+  $("expNorm").onchange = renderExperiment;
+  $("runExperiments").onclick = runExperiments;
+  $("downloadExperiments").onclick = downloadExperiments;
+}
+
+function renderExperiment() {
+  if (!experimentReport || !cfg.experiment) return;
+  const ds = cfg.experiment.datasets.find(d => d.key === $("expDataset").value);
+  if (!ds) return;
+  const task = $("expTask").value, norm = $("expNorm").value;
+  const take = r => r.dataset === ds.key && (norm === "all" || r.norm === norm);
+  const knn = experimentReport.knn.filter(take);
+  const kmeans = experimentReport.kmeans.filter(take);
+  $("expResult").hidden = false;
+  $("expSummary").replaceChildren();
+  $("expSummary").append(
+    expCard("Объектов", String(ds.n), ds.label),
+    expCard("Признаков", ds.kind === "text" ? "TF-IDF" : String(ds.dim), ds.kind === "text" ? "словарь строится по обучающей части" : "числовые измерения"),
+    expCard("Классов", String(ds.classes), ds.class_names.join(" · ")),
+  );
+  if (knn.length) {
+    const best = knn.reduce((a, b) => b.accuracy > a.accuracy ? b : a);
+    $("expSummary").append(expCard("Лучший k-NN", expValue(best.accuracy * 100, 2) + " %", `${best.metric_label} · ${best.norm_label}`));
+  } else $("expSummary").append(expCard("k-NN", "—", "нет строк"));
+  if (kmeans.length) {
+    const best = kmeans.reduce((a, b) => b.ari > a.ari ? b : a);
+    $("expSummary").append(expCard("Лучший k-means", expValue(best.ari, 3), `${best.algorithm_label} · ${best.norm_label}`));
+  } else $("expSummary").append(expCard("k-means", "—", "нет строк"));
+  $("expSummary").append(expCard("Протокол", `${experimentReport.protocol.folds}×`, `seed = ${experimentReport.protocol.seed}`));
+  const showKnn = task !== "kmeans", showKmeans = task !== "knn";
+  $("expKnnBlock").hidden = !showKnn;
+  $("expKmeansBlock").hidden = !showKmeans;
+  if (showKnn) {
+    expChart($("expKnnChart"), knn, "metric_label", "accuracy", "knn");
+    $("expKnnTable").replaceChildren(expTable(knn, [
+      {label: "Мера", value: r => r.metric_label},
+      {label: "Представление", value: r => r.representation === "binary" ? "бинарные признаки" : r.representation === "tfidf" ? "TF-IDF" : "числовые"},
+      {label: "Нормировка", value: r => r.norm_label},
+      {label: "Точность", value: r => expValue(r.accuracy * 100, 2) + " %", num: true},
+      {label: "Macro-F1", value: r => expValue(r.macro_f1, 3), num: true},
+    ]));
+    $("expKnnNote").textContent = `точность и macro-F1 · k = ${experimentReport.protocol.k} · 5-кратная проверка`;
+  }
+  if (showKmeans) {
+    expChart($("expKmeansChart"), kmeans, "algorithm_label", "ari", "kmeans");
+    $("expKmeansTable").replaceChildren(expTable(kmeans, [
+      {label: "Алгоритм", value: r => r.algorithm_label},
+      {label: "Нормировка", value: r => r.norm_label},
+      {label: "ARI", value: r => expValue(r.ari, 3), num: true},
+      {label: "Размеры кластеров", value: r => (r.sizes || []).join(" / ")},
+    ]));
+    $("expKmeansNote").textContent = `ARI · K = ${ds.classes} · ${experimentReport.protocol.restarts} рестартов`;
+  }
+  $("expStatus").textContent = `Набор «${ds.label}»: ${ds.description} Показаны результаты по ${norm === "all" ? "всем вариантам нормировки" : "выбранной нормировке"}.`;
+}
+
+async function runExperiments() {
+  if (!cfg.experiment || experimentLoading) return;
+  experimentLoading = true;
+  $("runExperiments").disabled = true;
+  $("expStatus").textContent = "Выполняется расчёт: стратифицированная проверка k-NN и 20 рестартов k-means…";
+  try {
+    if (!experimentReport) {
+      const response = await fetch("/api/experiments");
+      const data = await response.json();
+      if (!response.ok) throw Error(data.error || "Не удалось выполнить эксперимент.");
+      experimentReport = data;
+      $("downloadExperiments").disabled = false;
+    }
+    renderExperiment();
+  } catch (e) {
+    $("expStatus").textContent = e.message || "Не удалось выполнить эксперимент.";
+    displayErr(e);
+  } finally {
+    experimentLoading = false;
+    $("runExperiments").disabled = false;
+  }
+}
+
+function downloadExperiments() {
+  if (!experimentReport) return;
+  const blob = new Blob([JSON.stringify(experimentReport, null, 2)], {type: "application/json;charset=utf-8"});
+  const a = elem("a"); a.href = URL.createObjectURL(blob); a.download = "experiments-seed34.json";
+  document.body.append(a); a.click(); a.remove(); URL.revokeObjectURL(a.href);
+}
+
+function showTab(to) {
+  tab = to; err("");
+  ["Pair", "Matrix", "Experiments"].forEach(t => {
+    let yes = t.toLowerCase() === to;
+    $("tab" + t).classList.toggle("active", yes);
+    $("tab" + t).setAttribute("aria-pressed", yes);
+    $(t.toLowerCase() + "Panel").hidden = !yes;
+  });
+  document.body.classList.toggle("exp-mode", to === "experiments");
+}
+
+async function setTab(to) {
+  showTab(to);
+  if (tab === "pair") await runPair();
+  else if (tab === "matrix") await runMatrix(0);
+  else if (!experimentReport) await runExperiments(); else renderExperiment();
+}
+
+function safe(fun) {
+  return async (...args) => {
+    try { await fun(...args); } catch (e) { displayErr(e); }
+  };
+}
+
+async function init() {
+  cfg = await (await fetch("/api/config")).json();
+  initExperimentControls();
+  $("example").replaceChildren(...cfg.example_order.map(k => option(k, cfg.examples[k].label)));
+  $("example").onchange = safe(() => applyDemo($("example").value));
+  $("kind").onchange = safe(async () => {
+    let k = $("kind").value;
+    await applyDemo(k === "vector" ? "distance" : k === "set" ? "sets" : "names");
+  });
+  $("metric").onchange = safe(async () => {
+    method();
+    if (tab === "pair") await runPair(); else await runMatrix(0);
+  });
+  $("norm").onchange = safe(() => tab === "pair" ? runPair() : runMatrix(0));
+  $("go").onclick = runPair;
+  ["a", "b"].forEach(id => $(id).onkeydown = e => {
+    if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); runPair(); }
+  });
+  $("runMatrix").onclick = () => runMatrix(0);
+  $("query").onchange = () => runMatrix(Number($("query").value));
+  $("rot").oninput = () => current?.geometry && drawGeometry(current.geometry);
+  $("tabPair").onclick = () => setTab("pair");
+  $("tabMatrix").onclick = () => setTab("matrix");
+  $("tabExperiments").onclick = () => setTab("experiments");
+  $("prev").onclick = () => { if (step > 0) step--; renderStep(); renderPlot(); };
+  $("next").onclick = () => { if (current && step + 1 < current.steps.length) step++; renderStep(); renderPlot(); };
+  ["loadPair", "loadMatrix"].forEach(id => $(id).onclick = () => { $("file").value = ""; $("file").click(); });
+  $("file").onchange = safe(async () => {
+    const f = $("file").files[0]; if (!f) return;
+    if (f.size > 240000) throw Error("Файл CSV должен быть меньше 240 КБ.");
+    let str;
+    try { str = new TextDecoder("utf-8", {fatal: true}).decode(await f.arrayBuffer()); }
+    catch (_) { throw Error("CSV должен быть сохранён в кодировке UTF-8."); }
+    const v = await api("import", {csv: str, kind: $("kind").value});
+    $("csv").value = str;
+    $("a").value = v.rows[0].raw; $("b").value = v.rows[1].raw;
+    cfg.examples.custom = {csv: str, kind: $("kind").value, metric: $("metric").value};
+    if (!$("example").querySelector('[value="custom"]')) $("example").add(option("custom", "Пользовательский CSV"));
+    $("example").value = "custom";
+    if (tab === "pair") await runPair(); else await runMatrix(0);
+  });
+  let redraw = 0;
+  window.addEventListener("resize", () => {
+    cancelAnimationFrame(redraw);
+    redraw = requestAnimationFrame(() => { if (current?.geometry) drawGeometry(current.geometry); });
+  }, {passive: true});
+  const params = new URLSearchParams(location.search);
+  const initialTab = ["pair", "matrix", "experiments"].includes(params.get("tab")) ? params.get("tab") : "pair";
+  if (initialTab === "experiments" && cfg.experiment) {
+    const dataset = params.get("dataset");
+    if (dataset && cfg.experiment.datasets.some(d => d.key === dataset)) $("expDataset").value = dataset;
+    if (["both", "knn", "kmeans"].includes(params.get("task"))) $("expTask").value = params.get("task");
+    if (["all", "none", "l2", "zscore"].includes(params.get("norm"))) $("expNorm").value = params.get("norm");
+    await setTab("experiments");
+    return;
+  }
+  showTab(initialTab);
+  const demoKey = params.get("demo") && cfg.examples[params.get("demo")] ? params.get("demo") : "distance";
+  await applyDemo(demoKey);
+  const requestedMetric = params.get("metric");
+  if (requestedMetric && cfg.metrics[requestedMetric] && cfg.metrics[requestedMetric].kinds.includes($("kind").value)) {
+    $("metric").value = requestedMetric; method();
+  }
+  if (["none", "l2"].includes(params.get("norm")) && !$("norm").disabled) $("norm").value = params.get("norm");
+  if (tab === "pair") await runPair(); else if (tab === "matrix") await runMatrix(0);
+}
+
+function euclideanDrawing(g){
+  const [a,b]=[g.a,g.b],box=$("plot"),small=box.clientWidth<600,W=Math.max(300,box.clientWidth),H=small?290:Math.min(480,Math.max(382,Math.round(W*.44))),blue="#244ad5",ink="#273441",muted="#637184";
+  const root=sv("svg",{viewBox:"0 0 "+W+" "+H,class:"distance-plot",role:"img","aria-label":"Евклидов отрезок, длина "+compact(current.value)});
+  const mk=(tag,attr,txt,par=root)=>{let el=sv(tag,attr,txt);par.append(el);return el};
+  const [minX,maxX,minY,maxY]=[Math.min(0,a[0],b[0]),Math.max(0,a[0],b[0]),Math.min(0,a[1],b[1]),Math.max(0,a[1],b[1])];
+  const sx=maxX-minX||1,sy=maxY-minY||1,k=Math.min((W-(small?116:250))/sx,(H-(small?83:96))/sy);
+  if(!Number.isFinite(k)||k<=0){fallbackGeometry(g);return}
+  const x0=W*.52-(minX+maxX)*k/2,y0=H*.49+(minY+maxY)*k/2,P=p=>[x0+p[0]*k,y0-p[1]*k],A=P(a),B=P(b),C=[B[0],A[1]];
+  const line=(x1,y1,x2,y2,stroke,w=1,extra={})=>mk("line",{x1,y1,x2,y2,stroke,"stroke-width":w,...extra}),txt=(x,y,t,fc=muted,size=12,weight=450,anc="start")=>mk("text",{x,y,fill:fc,"font-family":"Menlo, monospace","font-size":size,"font-weight":weight,"text-anchor":anc},t);
+  const ax=10**Math.floor(Math.log10(Math.max(1e-300,54/k))),r=54/k/ax,step=ax*(r<1.6?1:r<3.6?2:r<7.6?5:10);
+  if(!Number.isFinite(step)||step<=0){fallbackGeometry(g);return}
+  const dd=mk("defs",{}),pat=mk("pattern",{id:"paperGrid",x:x0,y:y0,width:step*k,height:step*k,patternUnits:"userSpaceOnUse"},undefined,dd);
+  const p=step*k;mk("path",{d:"M "+p+" 0 H 0 V "+p,fill:"none",stroke:"#dbe1e9","stroke-width":1.15},undefined,pat);
+  for(let i=1;i<4;i++){mk("path",{d:"M "+p*i/4+" 0 V "+p+" M 0 "+p*i/4+" H "+p,fill:"none",stroke:"#e9edf2","stroke-width":.6},undefined,pat)}
+  const stripes=mk("pattern",{id:"hatch",width:8,height:8,patternUnits:"userSpaceOnUse"},undefined,dd);mk("path",{d:"M-2 2 2 -2 M0 8 8 0 M6 10 10 6",stroke:"#315ce4","stroke-width":.8,"stroke-opacity":.18},undefined,stripes);
+  mk("rect",{width:W,height:H,fill:"#f8fafc"}); mk("rect",{width:W,height:H,fill:"url(#paperGrid)"});
+  line(0,y0,W,y0,"#99a6b6",1.3);line(x0,H,x0,0,"#99a6b6",1.3);
+  const labY=Math.max(16,Math.min(H-4,y0+16)),labX=Math.max(8,Math.min(W-24,x0-8));
+  for(let i=Math.ceil(-x0/k/step);i<=(W-x0)/k/step;i++){let x=x0+i*step*k;if(x<13||x>W-25)continue;line(x,y0-3,x,y0+3,"#8593a6"); txt(x,labY,compact(i*step),"#697586",10,400,"middle")}
+  for(let i=Math.ceil((y0-H)/k/step);i<=y0/k/step;i++){if(!i)continue;let y=y0-i*step*k;if(y<14||y>H-14)continue;line(x0-3,y,x0+3,y,"#8593a6");txt(labX,y+3,compact(i*step),"#697586",10,400,"end")}
+  txt(W-12,Math.max(22,Math.min(H-8,y0-8)),"x",ink,13);txt(Math.max(10,Math.min(W-15,x0+9)),18,"y",ink,13);
+  mk("polygon",{points:[A,B,C].map(p=>p.join(",")).join(" "),fill:"#2851d7","fill-opacity":.055});mk("polygon",{points:[A,B,C].map(p=>p.join(",")).join(" "),fill:"url(#hatch)"});
+  line(...A,...C,"#7388ac",1.4,{"stroke-dasharray":"5 5"});line(...C,...B,"#7388ac",1.4,{"stroke-dasharray":"5 5"});
+  const xd=Math.abs(B[0]-A[0]),yd=Math.abs(B[1]-A[1]),vx=Math.sign(A[0]-C[0]),vy=Math.sign(B[1]-C[1]);
+  if(xd>26&&yd>26){mk("polyline",{points:[[C[0]+vx*11,C[1]],[C[0]+vx*11,C[1]+vy*11],[C[0],C[1]+vy*11]].map(p=>p.join(",")).join(" "),fill:"none",stroke:"#70809b"})}
+  if(xd>90)txt((A[0]+C[0])/2,A[1]+(vy<0?23:-13),"Δx = "+compact(b[0]-a[0]),muted,small?11:13,420,"middle");
+  if(yd>65)txt(C[0]+(vx<0?14:-14),(C[1]+B[1])/2+4,"Δy = "+compact(b[1]-a[1]),muted,small?11:13,420,vx<0?"start":"end");
+  const direct=line(...A,...B,blue,small?3.5:4.5,{class:"distance-segment l2-segment","stroke-linecap":"round"});direct.append(sv("title",{},"Евклидово расстояние: "+compact(current.value)));
+  function point(Q,L,v,filled){mk("circle",{cx:Q[0],cy:Q[1],r:small?5:6.5,stroke:blue,"stroke-width":2.5,fill:filled?blue:"#fff",class:"graph-point"});let isLeft=L==="A" ? Q[0]>105 : Q[0]>W-116,dy=L==="B"?-12:-9;txt(Q[0]+(isLeft?-10:11),Q[1]+dy,L+" ("+v.map(compact).join("; ")+")",ink,small?12:15,550,isLeft?"end":"start")}
+  point(A,"A",a,false);point(B,"B",b,true);
+  const dist=Math.hypot(B[0]-A[0],B[1]-A[1])||1;let nx=(B[1]-A[1])/dist,ny=-(B[0]-A[0])/dist;if(ny>0){nx=-nx;ny=-ny}
+  const label="d = "+compact(current.value),bw=Math.max(54,label.length*(small?7:9)+20),cx=Math.max(bw/2+3,Math.min(W-bw/2-3,(A[0]+B[0])/2+nx*(small?17:24))),cy=Math.max(20,Math.min(H-20,(A[1]+B[1])/2+ny*(small?17:24)));
+  mk("rect",{x:cx-bw/2,y:cy-13,width:bw,height:26,rx:3,fill:blue});txt(cx,cy+4.4,label,"white",small?12:14,500,"middle");
+  box.replaceChildren(root)
+}
+const fallbackGeometry=drawGeometry;
+drawGeometry=function(g){ if(g.a.length===2&&current.input.metric==="euclidean"&&current.value!==0)euclideanDrawing(g);else fallbackGeometry(g) };
+safe(init)();
+
+</script>
+</body>
+</html>{% endraw %}
