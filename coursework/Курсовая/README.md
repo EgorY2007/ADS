@@ -63,5 +63,3 @@ python -m unittest discover -s tests -v
 - `data/` — три набора данных и описание их происхождения;
 - `tests/test_core.py` — модульные тесты ядра;
 - `run_local.py` — локальный запуск без отладочного сервера.
-
-При разработке интерфейса использована методика Unslop (Damir Sokolovsky, heydamir/unslop, CC BY 4.0).
