@@ -5,7 +5,7 @@ from experiments import (KMEANS_RESTARTS, K_NEIGHBORS, SEED, FOLDS,
 
 app = Flask(__name__)
 
-# ---------------------------------------------------------------- METADATA
+#METADATA
 META = {
     "euclidean":      {"label": "Евклидово",       "type": "Расстояние", "kinds": ["vector"],
                        "formula": "d = √Σ(aᵢ − bᵢ)²",
@@ -37,7 +37,7 @@ GEOMETRIC = {"euclidean", "manhattan", "chebyshev", "cosine"}
 LIMIT, DIMS, MAX_TEXT = 40, 256, 128
 WS = r"[\s\u001c-\u001f]"
 
-# ---------------------------------------------------------------- helpers
+#helpers
 class InputError(Exception):
     pass
 
@@ -147,7 +147,7 @@ def normalize(row, mode):
     L = math.sqrt(sum(x * x for x in row))
     return [x / L for x in row] if L else list(row)
 
-# ---------------------------------------------------------------- measures
+#measures
 def measure(name, a, b, trace=False):
     if name not in META:
         raise InputError("Неизвестная мера.")
@@ -279,7 +279,7 @@ def measure(name, a, b, trace=False):
     add("Поправка за префикс", f"ℓ = {prefix}; " + ("J > 0,7, бонус применён" if J > 0.7 else "J ≤ 0,7, бонус не применяется") + f"; s = {fmt_num(score)}.")
     return sim(score)
 
-# ---------------------------------------------------------------- pair / collection
+#pair / collection
 def pair(p):
     name, kind, norm = config(p)
     a = normalize(parse(p["a"], kind), norm)
@@ -291,7 +291,7 @@ def pair(p):
         geometry = {"a": a, "b": b, "degrees": None if val is None else math.degrees(math.acos(max(-1, min(1, val))))}
     return {**r, "geometry": geometry, "dim": length(a)}
 
-# ---------------------------------------------------------------- CSV
+#CSV
 def read_rows(text, sep):
     rows, row, value, state = [], [], "", 0
     def put_field():
@@ -401,7 +401,7 @@ def collection(p):
             "neighbors": [{"index": j, "label": rows[j]["label"], "value": raw[q][j], "affinity": matrix[q][j]} for j in order],
             "scale": scale, "missing": missing}
 
-# ---------------------------------------------------------------- Flask routes
+#Flask routes
 @app.route("/api/config")
 def api_config():
     return jsonify({
@@ -456,7 +456,7 @@ def api_matrix():
 def index():
     return render_template("index.html")
 
-# ---------------------------------------------------------------- examples
+#examples
 EXAMPLES = {
     "distance": {"label": "Расстояние · 2D (3–4–5)", "kind": "vector", "metric": "euclidean",
                  "csv": "id,x,y\nA,1,1\nB,4,5\nC,-2,1\nD,1,-1\n"},
