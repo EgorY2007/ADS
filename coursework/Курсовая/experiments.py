@@ -1,9 +1,5 @@
-"""Воспроизводимые эксперименты по мерам близости.
+#Воспроизводимые эксперименты по мерам близости.
 
-Модуль не использует scikit-learn: меры, k-NN, три варианта k-means,
-скорректированный индекс Рэнда и macro-F1 реализованы здесь явно.
-Данные лежат рядом, в каталоге data.
-"""
 from __future__ import annotations
 
 import argparse
@@ -117,7 +113,7 @@ def dataset_metadata():
     return result
 
 
-# --------------------------------------------------------------------- мера
+#мера
 def _pairwise_distances(a, b, metric):
     """Матрица расстояний между строками a и b для векторных мер."""
     if metric == "l1":
@@ -133,11 +129,7 @@ def _pairwise_distances(a, b, metric):
         denom = an[:, None] * bn[None, :]
         dot = a @ b.T
         safe = np.divide(dot, denom, out=np.full_like(dot, -1.0), where=denom > 0)
-        # Для нулевого вектора направление не определено. В пакетном k-NN
-        # используется фиксированный штраф 1.0 — значение, соответствующее
-        # ортогональности. Это не максимум: при отрицательном косинусе
-        # расстояние 1 - cos может достигать 2. В интерфейсе пары величина
-        # для нулевого вектора остаётся неопределённой.
+
         return np.where(denom > 0, 1.0 - np.clip(safe, -1.0, 1.0), ZERO_COSINE_DISTANCE)
     raise ValueError(metric)
 
@@ -154,7 +146,7 @@ def _distance_matrix(a, b, metric):
     raise ValueError(metric)
 
 
-# ------------------------------------------------------------------ масштаб
+#масштаб
 def _fit_normalizer(x):
     mean = x.mean(axis=0)
     std = x.std(axis=0)
@@ -180,7 +172,7 @@ def _fit_transform(train, test, norm):
     return _apply_normalization(train, norm, stats), _apply_normalization(test, norm, stats)
 
 
-# ------------------------------------------------------------------ метрики
+#метрики
 def macro_f1(y_true, y_pred):
     classes = sorted(set(y_true.tolist()) | set(y_pred.tolist()))
     scores = []
@@ -217,7 +209,7 @@ def adjusted_rand_score(true_labels, predicted):
     return float((sum_comb - expected) / (maximum - expected))
 
 
-# ---------------------------------------------------------------------- k-NN
+#k-NN
 def _tokenize(text):
     return re.findall(r"[a-z]+", text.lower())
 
@@ -342,7 +334,7 @@ def evaluate_knn():
     return rows
 
 
-# ------------------------------------------------------------------- k-means
+#k-means
 def _kmeans_objective(x, labels, centers, metric):
     if metric == "l2":
         return float(sum((x[i] - centers[labels[i]]) @ (x[i] - centers[labels[i]])
@@ -441,7 +433,7 @@ def evaluate_kmeans():
     return rows
 
 
-# ------------------------------------------------------------------ отчёт
+#отчёт
 @lru_cache(maxsize=1)
 def build_report():
     datasets = dataset_metadata()
